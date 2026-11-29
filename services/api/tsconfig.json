@@ -1,9 +1,4 @@
 {
   "extends": "@slotboard/config/tsconfig/node.json",
-  "compilerOptions": {
-    "outDir": "dist",
-    "rootDir": "src",
-    "noEmit": false
-  },
-  "include": ["src/**/*.ts"]
+  "include": ["src/**/*.ts", "prisma.config.ts", "prisma/**/*.ts"]
 }
