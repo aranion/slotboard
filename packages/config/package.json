@@ -1,6 +1,7 @@
 {
   "name": "@slotboard/config",
   "version": "0.0.0",
+  "description": "Общие конфиги монорепо: TypeScript-пресеты, PostCSS и точка входа Tailwind 4.",
   "private": true,
   "type": "module",
   "exports": {

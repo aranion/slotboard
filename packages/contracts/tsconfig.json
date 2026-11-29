@@ -1,0 +1,4 @@
+{
+  "extends": "@slotboard/config/tsconfig/base.json",
+  "include": ["src/**/*.ts"]
+}
