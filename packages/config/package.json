@@ -1,0 +1,11 @@
+{
+  "name": "@slotboard/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./postcss": "./postcss.config.mjs",
+    "./tailwind.css": "./tailwind.css",
+    "./tsconfig/*": "./tsconfig/*"
+  }
+}
