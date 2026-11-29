@@ -1,0 +1,163 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Роль пользователя: user — запись на слоты, manager — свои доски,
+/// admin — управление пользователями и всеми досками.
+enum Role {
+  user
+  manager
+  admin
+}
+
+/// Тип обложки доски: градиентный пресет или изображение.
+enum CoverType {
+  gradient
+  image
+}
+
+/// Раскладка шапки доски: компактная или развёрнутая.
+enum HeaderLayout {
+  compact
+  expanded
+}
+
+/// Пользователь Slotboard. Роль по умолчанию — user;
+/// manager и admin назначает администратор.
+model User {
+  id String @id @default(uuid()) @db.Uuid
+
+  /// Email для входа, уникальный.
+  email String @unique
+
+  /// Хеш пароля (argon2id); null у аккаунта, созданного только через OAuth.
+  passwordHash String? @map("password_hash")
+
+  name      String
+  bio       String?
+  avatarUrl String? @map("avatar_url")
+
+  role Role @default(user)
+
+  /// Заполнено — пользователь заблокирован: вход запрещён, сессии инвалидированы.
+  blockedAt DateTime? @map("blocked_at") @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  identities Identity[]
+  sessions   Session[]
+  boards     Board[]
+  bookings   Booking[]
+
+  @@map("users")
+}
+
+/// Привязка внешнего аккаунта (OAuth) к пользователю.
+/// Позволяет входить провайдером и линковать его с парольным аккаунтом.
+model Identity {
+  userId            String @map("user_id") @db.Uuid
+  provider          String
+  providerAccountId String @map("provider_account_id")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+  @@index([userId])
+  @@map("identities")
+}
+
+/// Серверная сессия входа. В базе лежит только хеш токена,
+/// сам opaque-токен — в httpOnly-cookie.
+model Session {
+  id String @id @default(uuid()) @db.Uuid
+
+  /// SHA-256 от токена сессии; открытый токен не хранится.
+  tokenHash String @unique @map("token_hash")
+
+  userId    String   @map("user_id") @db.Uuid
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+  userAgent String?  @map("user_agent")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+/// Доска со слотами, принадлежит менеджеру.
+/// Архивная доска скрыта из каталога и недоступна по публичной ссылке.
+model Board {
+  id      String @id @default(uuid()) @db.Uuid
+  ownerId String @map("owner_id") @db.Uuid
+
+  /// Публичный идентификатор в URL: /b/<slug>.
+  slug String @unique
+
+  name        String
+  description String?
+
+  /// Акцентный цвет шапки и календаря.
+  accentColor  String       @map("accent_color")
+  coverType    CoverType    @map("cover_type")
+  coverValue   String       @map("cover_value")
+  headerLayout HeaderLayout @default(compact) @map("header_layout")
+
+  /// IANA-таймзона доски; все времена в базе хранятся в UTC.
+  timezone String @default("Europe/Moscow")
+
+  archivedAt DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  owner User   @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  slots Slot[]
+
+  @@index([ownerId])
+  @@map("boards")
+}
+
+/// Слот времени на доске с ограниченной ёмкостью.
+model Slot {
+  id          String  @id @default(uuid()) @db.Uuid
+  boardId     String  @map("board_id") @db.Uuid
+  name        String
+  description String?
+
+  /// Начало и конец слота в UTC.
+  startsAt DateTime @map("starts_at") @db.Timestamptz(3)
+  endsAt   DateTime @map("ends_at") @db.Timestamptz(3)
+
+  /// Максимум записей; CHECK capacity >= 1.
+  capacity Int @default(1)
+
+  /// Денормализованный счётчик записей: нужен для атомарной проверки мест
+  /// без блокировок. CHECK booked_count <= capacity.
+  bookedCount Int      @default(0) @map("booked_count")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  board    Board     @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  bookings Booking[]
+
+  @@index([boardId, startsAt])
+  @@map("slots")
+}
+
+/// Запись пользователя на слот. Уникальна в паре (слот, пользователь).
+model Booking {
+  id        String   @id @default(uuid()) @db.Uuid
+  slotId    String   @map("slot_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  slot Slot @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([slotId, userId])
+  @@index([userId])
+  @@map("bookings")
+}

@@ -36,6 +36,7 @@ blob-report/
 prisma/migrations/dev.db*
 *.db
 *.db-journal
+services/api/src/generated/
 
 # logs
 *.log

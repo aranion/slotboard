@@ -1,0 +1,20 @@
+{
+  "name": "@slotboard/contracts",
+  "version": "0.0.0",
+  "description": "Общие zod-схемы и типы API — единый контракт фронтенда и бэкенда.",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@slotboard/config": "workspace:*"
+  }
+}
