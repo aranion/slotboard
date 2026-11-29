@@ -1,4 +1,5 @@
 import { buildApp } from './app.js'
+import { prisma } from './db.js'
 import { env } from './env.js'
 
 const app = buildApp()
@@ -6,6 +7,7 @@ const app = buildApp()
 async function shutdown(signal: string): Promise<void> {
   app.log.info({ signal }, 'shutting down')
   await app.close()
+  await prisma.$disconnect()
   process.exit(0)
 }
 
