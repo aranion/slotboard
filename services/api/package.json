@@ -1,0 +1,22 @@
+{
+  "name": "@slotboard/api",
+  "version": "0.0.0",
+  "description": "Сервис API: Fastify + Prisma, единственный владелец базы данных.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "fastify": "5.12.8",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@slotboard/config": "workspace:*",
+    "@types/node": "22.20.7",
+    "tsx": "4.23.15"
+  }
+}
