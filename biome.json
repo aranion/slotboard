@@ -39,7 +39,6 @@
   "linter": {
     "enabled": true,
     "domains": {
-      "next": "recommended",
       "react": "recommended",
       "playwright": "recommended",
       "test": "recommended",
@@ -48,12 +47,25 @@
     },
     "rules": {
       "preset": "recommended",
+      "suspicious": {
+        "noImportCycles": "error"
+      },
       "nursery": {
         "noFloatingPromises": "error",
         "noMisusedPromises": "error"
       }
     }
   },
+  "overrides": [
+    {
+      "includes": ["apps/**"],
+      "linter": {
+        "domains": {
+          "next": "recommended"
+        }
+      }
+    }
+  ],
   "css": {
     "parser": {
       "tailwindDirectives": true

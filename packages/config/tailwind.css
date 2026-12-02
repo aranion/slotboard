@@ -17,6 +17,7 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
   --color-accent: var(--board-accent);
   --color-accent-ink: var(--board-accent-ink);
 }
@@ -31,6 +32,7 @@
   --success: light-dark(oklch(0.62 0.15 150), oklch(0.74 0.13 150));
   --warning: light-dark(oklch(0.75 0.15 75), oklch(0.82 0.13 75));
   --danger: light-dark(oklch(0.58 0.2 25), oklch(0.7 0.16 25));
+  --danger-ink: light-dark(oklch(0.99 0 0), oklch(0.16 0.02 25));
   --board-accent: light-dark(oklch(0.55 0.2 264), oklch(0.68 0.17 264));
   --board-accent-ink: light-dark(oklch(0.99 0 0), oklch(0.16 0.02 264));
 }
