@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { joinClassNames } from '../../lib/join-class-names'
 
 export function DayCell({
@@ -7,12 +8,14 @@ export function DayCell({
   isToday = false,
   isSelected = false,
   hasMyBooking = false,
-  onClick
+  onClick,
+  style
 }: DayCellProps) {
   return (
     <button
       type="button"
       onClick={onClick}
+      style={style}
       aria-pressed={isSelected}
       aria-current={isToday ? 'date' : undefined}
       className={joinClassNames(
@@ -72,4 +75,6 @@ export type DayCellProps = {
   /** Точка-маркер «есть моя запись». */
   hasMyBooking?: boolean
   onClick?: () => void
+  /** Позволяет сдвинуть ячейку в сетке (например, первый день месяца). */
+  style?: CSSProperties
 }
