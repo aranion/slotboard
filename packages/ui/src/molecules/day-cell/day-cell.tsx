@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, KeyboardEventHandler, Ref } from 'react'
 import { joinClassNames } from '../../lib/join-class-names'
 
 export function DayCell({
@@ -9,13 +9,19 @@ export function DayCell({
   isSelected = false,
   hasMyBooking = false,
   onClick,
-  style
+  onKeyDown,
+  style,
+  ref,
+  tabIndex
 }: DayCellProps) {
   return (
     <button
+      ref={ref}
       type="button"
       onClick={onClick}
+      onKeyDown={onKeyDown}
       style={style}
+      tabIndex={tabIndex}
       aria-pressed={isSelected}
       aria-current={isToday ? 'date' : undefined}
       className={joinClassNames(
@@ -75,6 +81,10 @@ export type DayCellProps = {
   /** Точка-маркер «есть моя запись». */
   hasMyBooking?: boolean
   onClick?: () => void
+  onKeyDown?: KeyboardEventHandler<HTMLButtonElement>
   /** Позволяет сдвинуть ячейку в сетке (например, первый день месяца). */
   style?: CSSProperties
+  ref?: Ref<HTMLButtonElement>
+  /** Roving tabindex: 0 у активного дня, -1 у остальных. */
+  tabIndex?: number
 }

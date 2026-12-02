@@ -1,3 +1,7 @@
+'use client'
+
+import type { KeyboardEvent } from 'react'
+import { useRef, useState } from 'react'
 import type { DayCellState } from '../../molecules'
 import { DayCell } from '../../molecules'
 
@@ -8,6 +12,34 @@ export function CalendarGrid({
   onSelectDay
 }: CalendarGridProps) {
   const offset = Math.min(Math.max(startOffset, 0), 6)
+  const buttonRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const [activeIndex, setActiveIndex] = useState(() =>  Math.max(days.findIndex((day) => day.isSelected), 0) )
+
+  const currentIndex = days.length === 0 ? 0 : Math.min(activeIndex, days.length - 1)
+
+  const moveTo = (next: number) => {
+    if (days.length === 0) return
+    const clamped = Math.min(Math.max(next, 0), days.length - 1)
+    setActiveIndex(clamped)
+    buttonRefs.current[clamped]?.focus()
+  }
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const keys: Record<string, number> = {
+      ArrowRight: index + 1,
+      ArrowLeft: index - 1,
+      ArrowDown: index + 7,
+      ArrowUp: index - 7,
+      Home: 0,
+      End: days.length - 1
+    }
+
+    const next = keys[event.key]
+    if (next === undefined) return
+
+    event.preventDefault()
+    moveTo(next)
+  }
 
   return (
     <section aria-label={label} className="space-y-2">
@@ -28,13 +60,21 @@ export function CalendarGrid({
           {days.map((day, index) => (
             <DayCell
               key={day.date}
+              ref={(node) => {
+                buttonRefs.current[index] = node
+              }}
               day={day.date}
               state={day.state}
               freeCount={day.freeCount}
               isToday={day.isToday}
               isSelected={day.isSelected}
               hasMyBooking={day.hasMyBooking}
-              onClick={onSelectDay ? () => onSelectDay(day.date) : undefined}
+              tabIndex={index === currentIndex ? 0 : -1}
+              onKeyDown={(event) => handleKeyDown(event, index)}
+              onClick={() => {
+                setActiveIndex(index)
+                onSelectDay?.(day.date)
+              }}
               style={index === 0 && offset > 0 ? { gridColumnStart: offset + 1 } : undefined}
             />
           ))}
