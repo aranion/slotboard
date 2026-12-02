@@ -68,14 +68,15 @@ pnpm dev                          # turbo: shell на 3000, api на 4000
 | `pnpm dev` | dev-серверы всех пакетов через Turborepo |
 | `pnpm build` | сборка приложений и Storybook (turbo) |
 | `pnpm typecheck` | `tsc` по всем пакетам (Prisma-клиент генерируется сам) |
-| `pnpm lint` | Biome: линт + проверка формата |
+| `pnpm lint` | Biome: линт + проверка формата по всему проекту |
+| `pnpm lint:staged` | Biome только по staged-файлам (pre-commit) |
 | `pnpm check` | Biome с автоисправлением и сортировкой импортов |
 | `pnpm format` | только форматирование |
 | `pnpm test` | unit-тесты (Vitest, появится на этапе 4) |
 | `pnpm test:e2e` | Playwright против compose (этап 9) |
 
-Перед каждым коммитом husky прогоняет `pnpm lint` и `pnpm typecheck` — обходить через
-`--no-verify` не нужно.
+Перед коммитом husky проверяет только staged-файлы (`pnpm lint:staged` + `pnpm typecheck`),
+перед push — весь проект. Обходить через `--no-verify` не нужно.
 
 Точечно по пакету:
 
