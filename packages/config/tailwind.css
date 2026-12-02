@@ -2,5 +2,43 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
   --radius-board: 1rem;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-accent: var(--board-accent);
+  --color-accent-ink: var(--board-accent-ink);
+}
+
+:root {
+  color-scheme: light dark;
+  --canvas: light-dark(oklch(0.985 0.003 247), oklch(0.17 0.01 257));
+  --surface: light-dark(oklch(1 0 0), oklch(0.22 0.014 257));
+  --line: light-dark(oklch(0.92 0.006 247), oklch(0.31 0.014 257));
+  --ink: light-dark(oklch(0.22 0.02 257), oklch(0.96 0.004 257));
+  --ink-muted: light-dark(oklch(0.52 0.02 257), oklch(0.72 0.012 257));
+  --success: light-dark(oklch(0.62 0.15 150), oklch(0.74 0.13 150));
+  --warning: light-dark(oklch(0.75 0.15 75), oklch(0.82 0.13 75));
+  --danger: light-dark(oklch(0.58 0.2 25), oklch(0.7 0.16 25));
+  --board-accent: light-dark(oklch(0.55 0.2 264), oklch(0.68 0.17 264));
+  --board-accent-ink: light-dark(oklch(0.99 0 0), oklch(0.16 0.02 264));
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
 }
