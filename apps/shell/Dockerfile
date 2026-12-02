@@ -1,5 +1,6 @@
 FROM node:22-alpine AS base
 RUN npm i -g pnpm@10.34.9
+ENV HUSKY=0
 WORKDIR /app
 
 FROM base AS deps

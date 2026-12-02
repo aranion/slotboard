@@ -13,7 +13,12 @@ export function CalendarGrid({
 }: CalendarGridProps) {
   const offset = Math.min(Math.max(startOffset, 0), 6)
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([])
-  const [activeIndex, setActiveIndex] = useState(() =>  Math.max(days.findIndex((day) => day.isSelected), 0) )
+  const [activeIndex, setActiveIndex] = useState(() =>
+    Math.max(
+      days.findIndex((day) => day.isSelected),
+      0
+    )
+  )
 
   const currentIndex = days.length === 0 ? 0 : Math.min(activeIndex, days.length - 1)
 

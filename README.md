@@ -74,6 +74,9 @@ pnpm dev                          # turbo: shell на 3000, api на 4000
 | `pnpm test` | unit-тесты (Vitest, появится на этапе 4) |
 | `pnpm test:e2e` | Playwright против compose (этап 9) |
 
+Перед каждым коммитом husky прогоняет `pnpm lint` и `pnpm typecheck` — обходить через
+`--no-verify` не нужно.
+
 Точечно по пакету:
 
 ```bash
