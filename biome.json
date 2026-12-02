@@ -64,6 +64,40 @@
           "next": "recommended"
         }
       }
+    },
+    {
+      "includes": ["packages/ui/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "next": "packages/ui не зависит от Next",
+                  "@slotboard/contracts": "Дизайн-система не знает доменных контрактов"
+                },
+                "patterns": [
+                  {
+                    "group": ["next/*"],
+                    "message": "packages/ui не зависит от Next"
+                  }
+                ]
+              }
+            },
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "fetch": "Компоненты не ходят в сеть: данные приходят пропсами",
+                  "XMLHttpRequest": "Компоненты не ходят в сеть: данные приходят пропсами",
+                  "localStorage": "Хранение — вне дизайн-системы"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "css": {
