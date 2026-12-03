@@ -30,6 +30,8 @@ docker-compose.yml
 ```
 
 Каждая зона следует FSD: `app → pages → widgets → features → entities → shared`.
+Маршрутизация Next живёт в `app/`, а слои — в `src/fsd/` (Next резервирует имя `pages`),
+алиас `@/*` указывает на `src/fsd/*`.
 
 ## Быстрый старт
 
@@ -46,6 +48,7 @@ docker compose up --build -d  # postgres → migrate → api → shell
 | Адрес | Что |
 |---|---|
 | http://localhost:3000 | веб-приложение (shell) |
+| http://localhost:3001 | публичная доска (booking) |
 | http://localhost:4000/health | API + проверка БД |
 | http://localhost:4000/health/live | только процесс |
 | http://localhost:6006 | Storybook (`pnpm --filter @slotboard/ui storybook`) |
@@ -56,7 +59,7 @@ docker compose up --build -d  # postgres → migrate → api → shell
 
 ```bash
 docker compose up -d postgres     # база на localhost:5432
-pnpm dev                          # turbo: shell на 3000, api на 4000
+pnpm dev                          # turbo: shell 3000, booking 3001, api 4000
 ```
 
 `services/api` читает `.env` из своей папки, иначе из корня репозитория.
@@ -82,6 +85,7 @@ pnpm dev                          # turbo: shell на 3000, api на 4000
 
 ```bash
 pnpm --filter @slotboard/shell dev
+pnpm --filter @slotboard/booking dev
 pnpm --filter @slotboard/api dev
 pnpm --filter @slotboard/ui storybook
 ```
@@ -97,5 +101,6 @@ pnpm --filter @slotboard/api db:deploy     # применить миграции
 
 ## Состояние
 
-Каркас готов: монорепо, конфиги, shell, API с БД, Docker, CI. Идёт этап 1 — дизайн-система
-и Storybook. Дорожная карта и статус ведутся локально в `docs/ROADMAP.md` и `docs/STATUS.md`.
+Каркас готов: монорепо, конфиги, shell, API с БД, Docker, CI. Идёт этап 2 — зоны
+на Next.js, RSC и SSR. Дорожная карта и статус ведутся локально в `docs/ROADMAP.md`
+и `docs/STATUS.md`.

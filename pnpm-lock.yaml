@@ -36,6 +36,43 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
 
+  apps/booking:
+    dependencies:
+      '@slotboard/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@slotboard/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@slotboard/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      next:
+        specifier: 16.4.6
+        version: 16.4.6(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@tailwindcss/postcss':
+        specifier: 4.3.5
+        version: 4.3.5
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      '@types/react':
+        specifier: 19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      tailwindcss:
+        specifier: 4.3.5
+        version: 4.3.5
+
   apps/shell:
     dependencies:
       '@slotboard/config':
@@ -44,6 +81,9 @@ importers:
       '@slotboard/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@slotboard/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       next:
         specifier: 16.4.6
         version: 16.4.6(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

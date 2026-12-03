@@ -1,11 +1,7 @@
-import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import './globals.css'
 
-export const metadata: Metadata = {
-  title: 'Slotboard',
-  description: 'Доски со слотами времени для записи'
-}
+export { metadata } from './metadata'
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (

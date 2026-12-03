@@ -1,4 +1,5 @@
 import { joinClassNames } from '../../lib/join-class-names'
+import { toneClasses } from './slot-capacity.constants'
 
 export function SlotCapacity({ booked, capacity, showLabel = true }: SlotCapacityProps) {
   const percent = capacity > 0 ? Math.min(Math.round((booked / capacity) * 100), 100) : 0
@@ -31,12 +32,6 @@ export function SlotCapacity({ booked, capacity, showLabel = true }: SlotCapacit
     </div>
   )
 }
-
-const toneClasses = {
-  success: 'bg-success',
-  warning: 'bg-warning',
-  danger: 'bg-danger'
-} as const
 
 /**
  * Полно — danger; свободных мест ≤ 20% ёмкости — warning; иначе success.

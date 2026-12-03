@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Button } from '../../atoms'
 import { SlotCapacity } from '../../molecules'
+import { actionLabels } from './slot-card.constants'
 
 export function SlotCard({
   title,
@@ -66,13 +67,6 @@ export function SlotCard({
     </article>
   )
 }
-
-const actionLabels = {
-  book: 'Записаться',
-  cancel: 'Отписаться',
-  full: 'Мест нет',
-  loading: 'Записываем…'
-} as const
 
 export type SlotCardAction = keyof typeof actionLabels
 

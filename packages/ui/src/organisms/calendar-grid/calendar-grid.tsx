@@ -4,6 +4,7 @@ import type { KeyboardEvent } from 'react'
 import { useRef, useState } from 'react'
 import type { DayCellState } from '../../molecules'
 import { DayCell } from '../../molecules'
+import { weekdays } from './calendar-grid.constants'
 
 export function CalendarGrid({
   days,
@@ -88,8 +89,6 @@ export function CalendarGrid({
     </section>
   )
 }
-
-const weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'] as const
 
 export type CalendarDay = {
   /** Число месяца. */

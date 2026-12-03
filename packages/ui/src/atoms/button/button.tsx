@@ -1,6 +1,7 @@
 import type { ComponentPropsWithRef } from 'react'
 import { joinClassNames } from '../../lib/join-class-names'
 import { Spinner } from '../spinner'
+import { buttonSizes, buttonVariants } from './button.constants'
 
 export function Button({
   variant = 'primary',
@@ -32,18 +33,6 @@ export function Button({
     </button>
   )
 }
-
-const buttonVariants = {
-  primary: 'bg-accent text-accent-ink hover:bg-accent/90',
-  secondary: 'bg-surface text-ink ring-1 ring-line hover:bg-canvas',
-  ghost: 'text-ink hover:bg-canvas',
-  danger: 'bg-danger text-danger-ink hover:bg-danger/90'
-} as const
-
-const buttonSizes = {
-  sm: 'h-8 px-3 text-sm',
-  md: 'h-10 px-4 text-sm'
-} as const
 
 export type ButtonProps = ComponentPropsWithRef<'button'> & {
   /** Визуальный стиль кнопки. */

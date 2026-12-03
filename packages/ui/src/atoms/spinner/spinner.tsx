@@ -1,4 +1,5 @@
 import { joinClassNames } from '../../lib/join-class-names'
+import { spinnerSizes } from './spinner.constants'
 
 /**
  * Индикатор загрузки. Декоративный: озвучивание состояния — задача родителя
@@ -17,12 +18,6 @@ export function Spinner({ size = 'md', className }: SpinnerProps) {
     </svg>
   )
 }
-
-const spinnerSizes = {
-  sm: 'size-4',
-  md: 'size-5',
-  lg: 'size-6'
-} as const
 
 export type SpinnerProps = {
   /** Размер индикатора. */
