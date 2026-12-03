@@ -22,6 +22,7 @@ services/api      Fastify + Prisma, единственный владелец Б
 
 packages/ui       дизайн-система без бизнес-логики (Storybook)
 packages/contracts zod-схемы и типы — общий контракт фронта и бэка
+packages/fixtures временные seed-данные этапа 2 (до API)
 packages/auth     клиент сессии и guard-хелперы
 packages/config   tsconfig-пресеты, PostCSS, Tailwind-вход
 

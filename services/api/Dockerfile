@@ -7,6 +7,8 @@ FROM base AS deps
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json .npmrc ./
 COPY packages/config/package.json ./packages/config/
 COPY packages/contracts/package.json ./packages/contracts/
+COPY packages/fixtures/package.json ./packages/fixtures/
+COPY packages/ui/package.json ./packages/ui/
 COPY apps/shell/package.json ./apps/shell/
 COPY services/api/package.json ./services/api/
 RUN pnpm install --frozen-lockfile
