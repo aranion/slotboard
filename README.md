@@ -51,7 +51,7 @@ docker compose up --build -d  # postgres → migrate → api → shell
 |---|---|
 | http://localhost:3000 | веб-приложение (shell) |
 | http://localhost:3000/boards | каталог досок |
-| http://localhost:3001 | публичная доска (booking) |
+| http://localhost:3001/b/design-consultations | пример публичной доски (booking) |
 | http://localhost:4000/health | API + проверка БД |
 | http://localhost:4000/health/live | только процесс |
 | http://localhost:6006 | Storybook (`pnpm --filter @slotboard/ui storybook`) |
