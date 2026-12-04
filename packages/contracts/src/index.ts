@@ -1,5 +1,6 @@
 export type {
   Board,
+  BoardSummary,
   BoardsSeed,
   CoverType,
   HeaderLayout,
@@ -7,6 +8,7 @@ export type {
 } from './board'
 export {
   boardSchema,
+  boardSummarySchema,
   boardsSeedSchema,
   coverTypeSchema,
   headerLayoutSchema,

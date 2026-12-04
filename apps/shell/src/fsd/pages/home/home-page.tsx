@@ -1,20 +1,17 @@
-import { ROLE_VALUES } from '@slotboard/contracts'
+import { boards } from '@slotboard/fixtures'
+import { toBoardSummary } from '@/entities/board'
+import { getBookingBaseUrl } from '@/shared'
+import { BoardCatalog } from '@/widgets/board-catalog'
+import { HomeHero } from '@/widgets/home-hero'
 
 export function HomePage() {
+  const boardSummaries = boards.map(toBoardSummary)
+  const slotCount = boards.reduce((total, board) => total + board.slots.length, 0)
+
   return (
-    <main className="min-h-screen bg-canvas p-8">
-      <h1 className="text-3xl font-semibold text-ink">Slotboard</h1>
-      <p className="mt-2 text-ink-muted">Доски со слотами времени.</p>
-      <ul className="mt-6 flex gap-2">
-        {ROLE_VALUES.map((role) => (
-          <li
-            key={role}
-            className="rounded-full bg-surface px-3 py-1 text-sm text-ink ring-1 ring-line"
-          >
-            {role}
-          </li>
-        ))}
-      </ul>
+    <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-16 px-6 py-12">
+      <HomeHero boardCount={boardSummaries.length} slotCount={slotCount} />
+      <BoardCatalog boards={boardSummaries} bookingBaseUrl={getBookingBaseUrl()} />
     </main>
   )
 }

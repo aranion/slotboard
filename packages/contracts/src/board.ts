@@ -46,6 +46,10 @@ export const boardSchema = z.object({
   slots: z.array(slotSchema)
 })
 
+export const boardSummarySchema = boardSchema.omit({ slots: true }).extend({
+  slotCount: z.number().int().nonnegative()
+})
+
 export const boardsSeedSchema = z
   .object({ boards: z.array(boardSchema) })
   .refine((seed) => new Set(seed.boards.map((board) => board.id)).size === seed.boards.length, {
@@ -71,4 +75,5 @@ export type CoverType = z.infer<typeof coverTypeSchema>
 export type HeaderLayout = z.infer<typeof headerLayoutSchema>
 export type Slot = z.infer<typeof slotSchema>
 export type Board = z.infer<typeof boardSchema>
+export type BoardSummary = z.infer<typeof boardSummarySchema>
 export type BoardsSeed = z.infer<typeof boardsSeedSchema>
