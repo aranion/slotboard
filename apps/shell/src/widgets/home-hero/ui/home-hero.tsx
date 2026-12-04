@@ -1,4 +1,5 @@
 import { Badge } from '@slotboard/ui'
+import Link from 'next/link'
 
 export function HomeHero({ boardCount, slotCount }: HomeHeroProps) {
   return (
@@ -19,6 +20,13 @@ export function HomeHero({ boardCount, slotCount }: HomeHeroProps) {
           Календарь со свободными слотами. Без переписки и звонков: выбираете день, слот и
           оставляете запись.
         </p>
+
+        <Link
+          href="/boards"
+          className="mt-6 inline-flex rounded-control text-sm font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          Смотреть все доски →
+        </Link>
 
         <dl className="mt-8 flex flex-wrap gap-8">
           <div>

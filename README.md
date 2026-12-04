@@ -30,9 +30,10 @@ docs/adr          журнал архитектурных решений
 docker-compose.yml
 ```
 
-Каждая зона следует FSD: `app → pages → widgets → features → entities → shared`.
-Маршрутизация Next живёт в `app/`, а слои — в `src/fsd/` (Next резервирует имя `pages`),
-алиас `@/*` указывает на `src/fsd/*`.
+Каждая зона следует FSD: `app → views → widgets → features → entities → shared`.
+Маршрутизация Next живёт в `app/`, а слои — в `src/{views,widgets,features,entities,shared}`.
+`views` — это FSD-слой `pages`, переименованный потому, что Next резервирует `pages`
+под Pages Router. Алиас `@/*` указывает на `src/*`.
 
 ## Быстрый старт
 
@@ -49,6 +50,7 @@ docker compose up --build -d  # postgres → migrate → api → shell
 | Адрес | Что |
 |---|---|
 | http://localhost:3000 | веб-приложение (shell) |
+| http://localhost:3000/boards | каталог досок |
 | http://localhost:3001 | публичная доска (booking) |
 | http://localhost:4000/health | API + проверка БД |
 | http://localhost:4000/health/live | только процесс |

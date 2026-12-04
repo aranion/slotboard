@@ -66,7 +66,7 @@
       }
     },
     {
-      "includes": ["apps/*/src/fsd/shared/**"],
+      "includes": ["apps/*/src/shared/**"],
       "linter": {
         "rules": {
           "style": {
@@ -82,8 +82,8 @@
                       "@/features/**",
                       "@/widgets",
                       "@/widgets/**",
-                      "@/pages",
-                      "@/pages/**"
+                      "@/views",
+                      "@/views/**"
                     ],
                     "message": "shared — нижний слой FSD: импорты только вниз"
                   },
@@ -99,7 +99,7 @@
       }
     },
     {
-      "includes": ["apps/*/src/fsd/entities/**"],
+      "includes": ["apps/*/src/entities/**"],
       "linter": {
         "rules": {
           "style": {
@@ -113,10 +113,10 @@
                       "@/features/**",
                       "@/widgets",
                       "@/widgets/**",
-                      "@/pages",
-                      "@/pages/**"
+                      "@/views",
+                      "@/views/**"
                     ],
-                    "message": "entities не может зависеть от features, widgets или pages"
+                    "message": "entities не может зависеть от features, widgets или views"
                   },
                   {
                     "group": ["@/entities/*/*", "@/entities/*/*/**"],
@@ -130,7 +130,7 @@
       }
     },
     {
-      "includes": ["apps/*/src/fsd/features/**"],
+      "includes": ["apps/*/src/features/**"],
       "linter": {
         "rules": {
           "style": {
@@ -139,8 +139,8 @@
               "options": {
                 "patterns": [
                   {
-                    "group": ["@/widgets", "@/widgets/**", "@/pages", "@/pages/**"],
-                    "message": "features не может зависеть от widgets или pages"
+                    "group": ["@/widgets", "@/widgets/**", "@/views", "@/views/**"],
+                    "message": "features не может зависеть от widgets или views"
                   },
                   {
                     "group": ["@/features/*/*", "@/features/*/*/**"],
@@ -154,7 +154,7 @@
       }
     },
     {
-      "includes": ["apps/*/src/fsd/widgets/**"],
+      "includes": ["apps/*/src/widgets/**"],
       "linter": {
         "rules": {
           "style": {
@@ -163,8 +163,8 @@
               "options": {
                 "patterns": [
                   {
-                    "group": ["@/pages", "@/pages/**"],
-                    "message": "widgets не может зависеть от pages"
+                    "group": ["@/views", "@/views/**"],
+                    "message": "widgets не может зависеть от views"
                   },
                   {
                     "group": ["@/widgets/*/*", "@/widgets/*/*/**"],
@@ -178,7 +178,7 @@
       }
     },
     {
-      "includes": ["apps/*/src/fsd/pages/**"],
+      "includes": ["apps/*/src/views/**"],
       "linter": {
         "rules": {
           "style": {
@@ -187,7 +187,7 @@
               "options": {
                 "patterns": [
                   {
-                    "group": ["@/pages/*/*", "@/pages/*/*/**"],
+                    "group": ["@/views/*/*", "@/views/*/*/**"],
                     "message": "Между слайсами — через public API (index.ts)"
                   }
                 ]
