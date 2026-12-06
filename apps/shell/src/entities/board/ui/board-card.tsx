@@ -1,17 +1,20 @@
 import type { BoardSummary } from '@slotboard/contracts'
 import { Avatar, Badge } from '@slotboard/ui'
 import Link from 'next/link'
+import type { CSSProperties } from 'react'
 import { formatSlotCount } from '../lib/format-slot-count'
+import styles from './board-card.module.css'
 
 export function BoardCard({ board, href }: BoardCardProps) {
-  const coverStyle =
-    board.coverType === 'gradient'
-      ? { backgroundImage: board.coverValue }
-      : { backgroundImage: `url("${board.coverValue}")` }
+  const cover = board.coverType === 'gradient' ? board.coverValue : `url("${board.coverValue}")`
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-card bg-surface ring-1 ring-line">
-      <div className="h-24 w-full bg-line" style={coverStyle} aria-hidden="true" />
+      <div
+        className={`${styles.cover} h-24 w-full bg-line`}
+        style={{ '--board-cover': cover } as CSSProperties}
+        aria-hidden="true"
+      />
 
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-start justify-between gap-3">

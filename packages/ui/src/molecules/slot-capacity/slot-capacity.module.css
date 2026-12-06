@@ -1,0 +1,5 @@
+.bar {
+  width: var(--slot-progress);
+  height: 100%;
+  border-radius: inherit;
+}

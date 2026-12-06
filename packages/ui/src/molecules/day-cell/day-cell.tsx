@@ -1,4 +1,4 @@
-import type { CSSProperties, KeyboardEventHandler, Ref } from 'react'
+import type { KeyboardEventHandler, Ref } from 'react'
 import { joinClassNames } from '../../lib/join-class-names'
 
 export function DayCell({
@@ -10,21 +10,17 @@ export function DayCell({
   hasMyBooking = false,
   onClick,
   onKeyDown,
-  style,
+  className,
   ref,
   tabIndex
 }: DayCellProps) {
-  const accessibilityLabel = describeDay(day, state, freeCount, isToday, hasMyBooking)
-
   return (
     <button
       ref={ref}
       type="button"
       onClick={onClick}
       onKeyDown={onKeyDown}
-      style={style}
       tabIndex={tabIndex}
-      aria-label={accessibilityLabel}
       aria-pressed={isSelected}
       aria-current={isToday ? 'date' : undefined}
       className={joinClassNames(
@@ -34,7 +30,8 @@ export function DayCell({
           ? 'bg-accent text-accent-ink'
           : 'bg-surface text-ink ring-1 ring-line hover:bg-canvas',
         state === 'empty' && !isSelected && 'text-ink-muted',
-        isToday && !isSelected && 'ring-2 ring-accent'
+        isToday && !isSelected && 'ring-2 ring-accent',
+        className
       )}
     >
       <span className="font-medium">{day}</span>
@@ -67,37 +64,14 @@ export function DayCell({
           )}
         />
       ) : null}
+
+      {isToday ? <span className="sr-only">, сегодня</span> : null}
+      {hasMyBooking ? <span className="sr-only">, есть моя запись</span> : null}
     </button>
   )
 }
 
 export type DayCellState = 'empty' | 'free' | 'full'
-
-/**
- * Формирует доступное описание дня для скринридеров.
- */
-function describeDay(
-  day: number,
-  state: DayCellState,
-  freeCount: number | undefined,
-  isToday: boolean,
-  hasMyBooking: boolean
-): string {
-  const parts = [String(day)]
-
-  if (state === 'full') {
-    parts.push('мест нет')
-  } else if (state === 'free' && typeof freeCount === 'number') {
-    parts.push(`свободных мест: ${freeCount}`)
-  } else {
-    parts.push('нет слотов')
-  }
-
-  if (isToday) parts.push('сегодня')
-  if (hasMyBooking) parts.push('есть моя запись')
-
-  return parts.join(', ')
-}
 
 export type DayCellProps = {
   day: number
@@ -111,8 +85,8 @@ export type DayCellProps = {
   hasMyBooking?: boolean
   onClick?: () => void
   onKeyDown?: KeyboardEventHandler<HTMLButtonElement>
-  /** Позволяет сдвинуть ячейку в сетке (например, первый день месяца). */
-  style?: CSSProperties
+  /** Дополнительный CSS-класс: смещение дня задаётся классом, не inline-style. */
+  className?: string
   ref?: Ref<HTMLButtonElement>
   /** Roving tabindex: 0 у активного дня, -1 у остальных. */
   tabIndex?: number

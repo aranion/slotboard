@@ -17,7 +17,9 @@ export async function generateMetadata({ params }: BoardRouteProps): Promise<Met
     openGraph: {
       title: board.name,
       description,
-      type: 'website'
+      type: 'website',
+      locale: 'ru_RU',
+      siteName: 'Slotboard'
     }
   }
 }

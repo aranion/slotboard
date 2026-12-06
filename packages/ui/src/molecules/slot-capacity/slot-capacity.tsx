@@ -1,5 +1,7 @@
+import type { CSSProperties } from 'react'
 import { joinClassNames } from '../../lib/join-class-names'
 import { toneClasses } from './slot-capacity.constants'
+import styles from './slot-capacity.module.css'
 
 export function SlotCapacity({ booked, capacity, showLabel = true }: SlotCapacityProps) {
   const percent = capacity > 0 ? Math.min(Math.round((booked / capacity) * 100), 100) : 0
@@ -25,8 +27,8 @@ export function SlotCapacity({ booked, capacity, showLabel = true }: SlotCapacit
         className="h-1.5 w-full overflow-hidden rounded-full bg-line"
       >
         <div
-          className={joinClassNames('h-full rounded-full', toneClasses[tone])}
-          style={{ width: `${percent}%` }}
+          className={joinClassNames(styles.bar, toneClasses[tone])}
+          style={{ '--slot-progress': `${percent}%` } as CSSProperties}
         />
       </div>
     </div>

@@ -4,7 +4,7 @@ import type { KeyboardEvent } from 'react'
 import { useRef, useState } from 'react'
 import type { DayCellState } from '../../molecules'
 import { DayCell } from '../../molecules'
-import { weekdays } from './calendar-grid.constants'
+import { offsetClasses, weekdays } from './calendar-grid.constants'
 
 export function CalendarGrid({
   days,
@@ -81,7 +81,7 @@ export function CalendarGrid({
                 setActiveIndex(index)
                 onSelectDay?.(day.date)
               }}
-              style={index === 0 && offset > 0 ? { gridColumnStart: offset + 1 } : undefined}
+              className={index === 0 && offset > 0 ? offsetClasses[offset] : undefined}
             />
           ))}
         </div>

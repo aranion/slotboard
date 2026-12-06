@@ -1,0 +1,23 @@
+.offset1 {
+  grid-column-start: 2;
+}
+
+.offset2 {
+  grid-column-start: 3;
+}
+
+.offset3 {
+  grid-column-start: 4;
+}
+
+.offset4 {
+  grid-column-start: 5;
+}
+
+.offset5 {
+  grid-column-start: 6;
+}
+
+.offset6 {
+  grid-column-start: 7;
+}

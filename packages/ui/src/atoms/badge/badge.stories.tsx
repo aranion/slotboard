@@ -17,6 +17,10 @@ export const Accent: Story = {
   args: { variant: 'accent', children: 'сегодня' }
 }
 
+export const AccentSolid: Story = {
+  args: { variant: 'accent-solid', children: 'открыта запись' }
+}
+
 export const Success: Story = {
   args: { variant: 'success', children: 'свободно' }
 }

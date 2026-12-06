@@ -1,15 +1,18 @@
 import type { Board } from '@slotboard/contracts'
 import { Avatar, Badge } from '@slotboard/ui'
+import type { CSSProperties } from 'react'
+import styles from './board-header.module.css'
 
 export function BoardHeader({ board }: BoardHeaderProps) {
-  const coverStyle =
-    board.coverType === 'gradient'
-      ? { backgroundImage: board.coverValue }
-      : { backgroundImage: `url("${board.coverValue}")` }
+  const cover = board.coverType === 'gradient' ? board.coverValue : `url("${board.coverValue}")`
 
   return (
     <header className="overflow-hidden rounded-board bg-surface ring-1 ring-line">
-      <div className="h-40 w-full bg-line" style={coverStyle} aria-hidden="true" />
+      <div
+        className={`${styles.cover} h-40 w-full bg-line`}
+        style={{ '--board-cover': cover } as CSSProperties}
+        aria-hidden="true"
+      />
 
       <div
         className={
@@ -18,7 +21,7 @@ export function BoardHeader({ board }: BoardHeaderProps) {
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-2">
-            <Badge variant="accent">Открытая запись</Badge>
+            <Badge variant="accent-solid">Открытая запись</Badge>
             <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
               {board.name}
             </h1>

@@ -66,7 +66,8 @@ pnpm dev                          # turbo: shell 3000, booking 3001, api 4000
 ```
 
 `services/api` читает `.env` из своей папки, иначе из корня репозитория.
-`BOOKING_URL` задаёт адрес booking для ссылок из каталога; по умолчанию `http://localhost:3001`.
+`SHELL_URL` и `BOOKING_URL` задают публичные адреса зон для `metadataBase`, `robots` и
+`sitemap`; по умолчанию `http://localhost:3000` и `http://localhost:3001`.
 
 ## Скрипты
 

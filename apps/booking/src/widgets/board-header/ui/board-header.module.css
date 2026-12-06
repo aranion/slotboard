@@ -1,0 +1,6 @@
+.cover {
+  background-image: var(--board-cover);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
