@@ -2,13 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { DataTableColumn, DataTableProps } from './data-table'
 import { DataTable } from './data-table'
 
-type UserRow = {
-  id: string
-  name: string
-  email: string
-  role: string
-}
-
 const columns: DataTableColumn<UserRow>[] = [
   { key: 'name', header: 'Имя', render: (row) => row.name },
   { key: 'email', header: 'Email', render: (row) => row.email },
@@ -50,6 +43,13 @@ export const Empty: Story = {
 
 export const Loading: Story = {
   args: { loading: true }
+}
+
+type UserRow = {
+  id: string
+  name: string
+  email: string
+  role: string
 }
 
 type Story = StoryObj<typeof meta>

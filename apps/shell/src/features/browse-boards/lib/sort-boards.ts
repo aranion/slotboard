@@ -1,7 +1,5 @@
 import type { BoardSummary } from '@slotboard/contracts'
 
-export type BoardSort = 'name' | 'newest'
-
 /**
  * Сортирует доски по названию или дате создания (сначала новые).
  */
@@ -15,3 +13,5 @@ export function sortBoards(boards: readonly BoardSummary[], sort: BoardSort): Bo
     return left.name.localeCompare(right.name, 'ru')
   })
 }
+
+export type BoardSort = 'name' | 'newest'

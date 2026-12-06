@@ -2,11 +2,6 @@ import type { Slot } from '@slotboard/contracts'
 import { ru } from 'date-fns/locale'
 import { formatInTimeZone } from 'date-fns-tz'
 
-export type SlotDay = {
-  date: string
-  slots: Slot[]
-}
-
 /**
  * Группирует слоты по календарному дню в таймзоне доски.
  */
@@ -46,4 +41,9 @@ export function formatSlotTime(startsAt: string, endsAt: string, timeZone: strin
   const start = formatInTimeZone(startsAt, timeZone, 'HH:mm')
   const end = formatInTimeZone(endsAt, timeZone, 'HH:mm')
   return `${start}–${end}`
+}
+
+export type SlotDay = {
+  date: string
+  slots: Slot[]
 }

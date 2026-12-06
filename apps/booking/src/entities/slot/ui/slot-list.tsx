@@ -1,15 +1,20 @@
 import type { Slot } from '@slotboard/contracts'
 import { Badge, SlotCapacity } from '@slotboard/ui'
-import { formatSlotDay, formatSlotTime, groupSlotsByDay } from '@/entities/slot'
+import { formatSlotDay, formatSlotTime, groupSlotsByDay } from '../lib/slot-time'
 
-export function SlotList({ slots, timeZone }: SlotListProps) {
+export function SlotList({
+  slots,
+  timeZone,
+  emptyTitle = 'Пока нет слотов',
+  emptyDescription = 'Менеджер ещё не добавил расписание.'
+}: SlotListProps) {
   const days = groupSlotsByDay(slots, timeZone)
 
   if (days.length === 0) {
     return (
       <div className="rounded-card bg-surface p-8 text-center ring-1 ring-line">
-        <p className="text-ink">Пока нет слотов</p>
-        <p className="mt-1 text-sm text-ink-muted">Менеджер ещё не добавил расписание.</p>
+        <p className="text-ink">{emptyTitle}</p>
+        <p className="mt-1 text-sm text-ink-muted">{emptyDescription}</p>
       </div>
     )
   }
@@ -61,4 +66,6 @@ export function SlotList({ slots, timeZone }: SlotListProps) {
 export type SlotListProps = {
   slots: Slot[]
   timeZone: string
+  emptyTitle?: string
+  emptyDescription?: string
 }

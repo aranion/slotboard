@@ -1,10 +1,6 @@
 import { findBoardBySlug } from '@slotboard/fixtures'
 import type { Metadata } from 'next'
 
-export type BoardRouteProps = {
-  params: Promise<{ slug: string }>
-}
-
 export async function generateMetadata({ params }: BoardRouteProps): Promise<Metadata> {
   const { slug } = await params
   const board = findBoardBySlug(slug)
@@ -24,4 +20,8 @@ export async function generateMetadata({ params }: BoardRouteProps): Promise<Met
       type: 'website'
     }
   }
+}
+
+export type BoardRouteProps = {
+  params: Promise<{ slug: string }>
 }

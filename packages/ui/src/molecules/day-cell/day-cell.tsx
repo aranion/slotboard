@@ -14,6 +14,8 @@ export function DayCell({
   ref,
   tabIndex
 }: DayCellProps) {
+  const accessibilityLabel = describeDay(day, state, freeCount, isToday, hasMyBooking)
+
   return (
     <button
       ref={ref}
@@ -22,6 +24,7 @@ export function DayCell({
       onKeyDown={onKeyDown}
       style={style}
       tabIndex={tabIndex}
+      aria-label={accessibilityLabel}
       aria-pressed={isSelected}
       aria-current={isToday ? 'date' : undefined}
       className={joinClassNames(
@@ -69,6 +72,32 @@ export function DayCell({
 }
 
 export type DayCellState = 'empty' | 'free' | 'full'
+
+/**
+ * Формирует доступное описание дня для скринридеров.
+ */
+function describeDay(
+  day: number,
+  state: DayCellState,
+  freeCount: number | undefined,
+  isToday: boolean,
+  hasMyBooking: boolean
+): string {
+  const parts = [String(day)]
+
+  if (state === 'full') {
+    parts.push('мест нет')
+  } else if (state === 'free' && typeof freeCount === 'number') {
+    parts.push(`свободных мест: ${freeCount}`)
+  } else {
+    parts.push('нет слотов')
+  }
+
+  if (isToday) parts.push('сегодня')
+  if (hasMyBooking) parts.push('есть моя запись')
+
+  return parts.join(', ')
+}
 
 export type DayCellProps = {
   day: number
